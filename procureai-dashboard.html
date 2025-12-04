@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Power Apps Pricing Dashboard - Visual Mockup</title>
+    <style>
+      :root {
+        --powerapps-blue: #742774;
+        --powerapps-purple: #8c2d8c;
+        --panel-bg: #f8f9fa;
+        --card-bg: white;
+        --border-color: #e0e0e0;
+        --text-dark: #323130;
+        --text-light: #605e5c;
+        --success: #107c10;
+        --warning: #ffaa44;
+        --danger: #d13438;
+        --shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        --radius: 8px;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", "Segoe UI Web (West European)", sans-serif;
+      }
+
+      body {
+        background: #f3f2f1;
+        padding: 20px;
+        color: var(--text-dark);
+      }
+
+      .powerapps-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      /* Header */
+      .header {
+        background: linear-gradient(
+          135deg,
+          var(--powerapps-blue),
+          var(--powerapps-purple)
+        );
+        color: white;
+        padding: 20px;
+        border-radius: var(--radius);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .header-left h1 {
+        font-size: 24px;
+        margin-bottom: 4px;
+      }
+
+      .header-left p {
+        opacity: 0.9;
+        font-size: 14px;
+      }
+
+      /* Screen Container */
+      .screen-container {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .screen {
+        background: var(--card-bg);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        border: 2px solid var(--border-color);
+        padding: 0;
+        overflow: hidden;
+      }
+
+      .screen-header {
+        background: var(--panel-bg);
+        padding: 16px 24px;
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .screen-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 20px;
+        font-weight: 600;
+      }
+
+      .screen-number {
+        background: var(--powerapps-blue);
+        color: white;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+      }
+
+      .screen-content {
+        padding: 24px;
+      }
+
+      /* Dashboard Screen */
+      .quotes-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .quotes-table th {
+        background: var(--panel-bg);
+        padding: 12px;
+        text-align: left;
+        font-weight: 600;
+        color: var(--text-light);
+        border-bottom: 2px solid var(--border-color);
+      }
+
+      .quotes-table td {
+        padding: 16px 12px;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .quote-row:hover {
+        background: #f3f2f1;
+        cursor: pointer;
+      }
+
+      .status-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .status-pending {
+        background: #fff4ce;
+        color: #8a6d00;
+      }
+
+      .status-approved {
+        background: #dff6dd;
+        color: var(--success);
+      }
+
+      /* Input Screen */
+      .two-column-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+      }
+
+      .form-section {
+        background: var(--panel-bg);
+        padding: 20px;
+        border-radius: var(--radius);
+        border: 1px solid var(--border-color);
+      }
+
+      .section-title {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 16px;
+        color: var(--powerapps-blue);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .form-field {
+        margin-bottom: 20px;
+      }
+
+      .field-label {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: var(--text-dark);
+      }
+
+      .field-value {
+        font-size: 16px;
+        padding: 10px 12px;
+        background: white;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        min-height: 40px;
+        display: flex;
+        align-items: center;
+      }
+
+      .ai-button {
+        background: linear-gradient(
+          135deg,
+          var(--powerapps-blue),
+          var(--powerapps-purple)
+        );
+        color: white;
+        border: none;
+        padding: 16px 32px;
+        border-radius: var(--radius);
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        width: 100%;
+        margin: 20px 0;
+        transition: all 0.2s;
+      }
+
+      .ai-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(116, 39, 116, 0.2);
+      }
+
+      .results-card {
+        background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+        border: 2px solid #3b82f6;
+        border-radius: var(--radius);
+        padding: 24px;
+        margin-top: 20px;
+      }
+
+      .price-display {
+        text-align: center;
+        margin-bottom: 24px;
+      }
+
+      .price-label {
+        font-size: 14px;
+        color: var(--text-light);
+        margin-bottom: 8px;
+      }
+
+      .price-value {
+        font-size: 48px;
+        font-weight: 700;
+        color: var(--powerapps-blue);
+        line-height: 1;
+      }
+
+      .breakdown-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      .breakdown-item {
+        background: white;
+        padding: 16px;
+        border-radius: var(--radius);
+        border: 1px solid var(--border-color);
+      }
+
+      .breakdown-label {
+        font-size: 12px;
+        color: var(--text-light);
+        margin-bottom: 4px;
+      }
+
+      .breakdown-value {
+        font-size: 20px;
+        font-weight: 600;
+      }
+
+      .action-buttons {
+        display: flex;
+        gap: 12px;
+        margin-top: 24px;
+      }
+
+      .action-btn {
+        flex: 1;
+        padding: 12px;
+        border: none;
+        border-radius: var(--radius);
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .btn-primary {
+        background: var(--success);
+        color: white;
+      }
+
+      .btn-secondary {
+        background: var(--panel-bg);
+        border: 1px solid var(--border-color);
+        color: var(--text-dark);
+      }
+
+      /* Confirmation Screen */
+      .success-card {
+        text-align: center;
+        padding: 40px 20px;
+      }
+
+      .success-icon {
+        font-size: 64px;
+        margin-bottom: 20px;
+      }
+
+      .success-message {
+        font-size: 24px;
+        font-weight: 600;
+        color: var(--success);
+        margin-bottom: 16px;
+      }
+
+      .summary-box {
+        background: var(--panel-bg);
+        padding: 24px;
+        border-radius: var(--radius);
+        margin: 30px 0;
+        text-align: left;
+      }
+
+      .summary-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .summary-row:last-child {
+        border-bottom: none;
+      }
+
+      /* Navigation */
+      .screen-nav {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border-color);
+      }
+
+      .nav-btn {
+        padding: 12px 24px;
+        background: var(--powerapps-blue);
+        color: white;
+        border: none;
+        border-radius: var(--radius);
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .two-column-layout {
+          grid-template-columns: 1fr;
+        }
+
+        .breakdown-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="powerapps-container">
+      <!-- Header -->
+      <div class="header">
+        <div class="header-left">
+          <h1>🏢 ProcureAI Pricing System</h1>
+          <p>
+            AI-powered dynamic pricing for your sales team • Powered by Power
+            Apps
+          </p>
+        </div>
+        <div style="font-size: 14px; opacity: 0.9">
+          User: Sales Team • Last sync: Today 10:30 AM
+        </div>
+      </div>
+
+      <div class="screen-container">
+        <!-- SCREEN 1: Dashboard -->
+        <div class="screen">
+          <div class="screen-header">
+            <div class="screen-title">
+              <div class="screen-number">1</div>
+              <span>📋 Dashboard - Quotes Needing Pricing</span>
+            </div>
+            <div style="font-size: 14px; color: var(--text-light)">
+              5 quotes pending • 12 total this month
+            </div>
+          </div>
+          <div class="screen-content">
+            <table class="quotes-table">
+              <thead>
+                <tr>
+                  <th>Quote ID</th>
+                  <th>Customer</th>
+                  <th>Product</th>
+                  <th>Date</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="quote-row">
+                  <td>QT-2024-087</td>
+                  <td><strong>ACME Corporation</strong></td>
+                  <td>Enterprise Cloud Package</td>
+                  <td>Mar 15, 2024</td>
+                  <td>$2,500</td>
+                  <td>
+                    <span class="status-badge status-pending"
+                      >Needs Pricing</span
+                    >
+                  </td>
+                </tr>
+                <tr class="quote-row">
+                  <td>QT-2024-088</td>
+                  <td><strong>TechSolutions Inc</strong></td>
+                  <td>Premium Support Plan</td>
+                  <td>Mar 14, 2024</td>
+                  <td>$1,800</td>
+                  <td>
+                    <span class="status-badge status-pending"
+                      >Needs Pricing</span
+                    >
+                  </td>
+                </tr>
+                <tr class="quote-row">
+                  <td>QT-2024-086</td>
+                  <td><strong>Global Innovations</strong></td>
+                  <td>Custom Software Dev</td>
+                  <td>Mar 12, 2024</td>
+                  <td>$15,000</td>
+                  <td>
+                    <span class="status-badge status-approved">Approved</span>
+                  </td>
+                </tr>
+                <tr class="quote-row">
+                  <td>QT-2024-085</td>
+                  <td><strong>StartUp Labs</strong></td>
+                  <td>Basic Cloud Hosting</td>
+                  <td>Mar 10, 2024</td>
+                  <td>$750</td>
+                  <td>
+                    <span class="status-badge status-approved">Approved</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="screen-nav">
+              <div></div>
+              <button class="nav-btn" onclick="navigateToScreen(2)">
+                Select Quote → <small>(Click "QT-2024-087")</small>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SCREEN 2: Input & AI Calculation -->
+        <div class="screen" id="screen2" style="display: none">
+          <div class="screen-header">
+            <div class="screen-title">
+              <div class="screen-number">2</div>
+              <span>🧮 Calculate AI Price</span>
+            </div>
+            <div style="font-size: 14px; color: var(--text-light)">
+              Quote: QT-2024-087 • Customer: ACME Corporation
+            </div>
+          </div>
+          <div class="screen-content">
+            <div class="two-column-layout">
+              <!-- Left Column: Form Data -->
+              <div>
+                <div class="form-section">
+                  <div class="section-title">📦 Product Information</div>
+
+                  <div class="form-field">
+                    <div class="field-label">Product / Service</div>
+                    <div class="field-value">Enterprise Cloud Package</div>
+                  </div>
+
+                  <div class="form-field">
+                    <div class="field-label">Base Cost</div>
+                    <div class="field-value">$2,500.00</div>
+                  </div>
+
+                  <div class="form-field">
+                    <div class="field-label">Installation Cost</div>
+                    <div class="field-value">$500.00</div>
+                  </div>
+
+                  <div class="form-field">
+                    <div class="field-label">Quantity</div>
+                    <div class="field-value">1</div>
+                  </div>
+                </div>
+
+                <div class="form-section" style="margin-top: 20px">
+                  <div class="section-title">👥 Customer Details</div>
+
+                  <div class="form-field">
+                    <div class="field-label">Customer Type</div>
+                    <div class="field-value">Premium</div>
+                  </div>
+
+                  <div class="form-field">
+                    <div class="field-label">Contract Length</div>
+                    <div class="field-value">12 Months</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Column: Market & AI -->
+              <div>
+                <div class="form-section">
+                  <div class="section-title">📊 Market Conditions</div>
+
+                  <div class="form-field">
+                    <div class="field-label">Demand Level</div>
+                    <div class="field-value">Low</div>
+                  </div>
+
+                  <div class="form-field">
+                    <div class="field-label">Competitor Avg. Price</div>
+                    <div class="field-value">$2,700.00</div>
+                  </div>
+
+                  <div class="form-field">
+                    <div class="field-label">Stock Availability</div>
+                    <div class="field-value">Medium</div>
+                  </div>
+                </div>
+
+                <!-- AI Calculation Button -->
+                <button class="ai-button" onclick="calculatePrice()">
+                  🤖 CALCULATE AI PRICE
+                  <small style="opacity: 0.8; font-size: 12px"
+                    >(Your Button->HTTP flow)</small
+                  >
+                </button>
+
+                <!-- Results Section (Initially hidden) -->
+                <div id="resultsSection" style="display: none">
+                  <div class="results-card">
+                    <div class="price-display">
+                      <div class="price-label">AI RECOMMENDED PRICE</div>
+                      <div class="price-value">$3,142.50</div>
+                      <div
+                        style="
+                          font-size: 14px;
+                          color: var(--text-light);
+                          margin-top: 8px;
+                        "
+                      >
+                        ⚡ Competitive Strategy • 20.5% Profit Margin
+                      </div>
+                    </div>
+
+                    <div class="breakdown-grid">
+                      <div class="breakdown-item">
+                        <div class="breakdown-label">Base AI Price</div>
+                        <div class="breakdown-value">$2,950.00</div>
+                      </div>
+                      <div class="breakdown-item">
+                        <div class="breakdown-label">Competitor Price</div>
+                        <div class="breakdown-value">$3,105.00</div>
+                      </div>
+                      <div class="breakdown-item">
+                        <div class="breakdown-label">Your Minimum</div>
+                        <div class="breakdown-value">$2,750.00</div>
+                      </div>
+                      <div class="breakdown-item">
+                        <div class="breakdown-label">Profit Margin</div>
+                        <div
+                          class="breakdown-value"
+                          style="color: var(--success)"
+                        >
+                          20.5%
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="action-buttons">
+                      <button
+                        class="action-btn btn-primary"
+                        onclick="navigateToScreen(3)"
+                      >
+                        ✅ APPROVE PRICE
+                      </button>
+                      <button class="action-btn btn-secondary">
+                        🔄 SIMULATION
+                      </button>
+                    </div>
+                  </div>
+
+                  <div
+                    style="
+                      font-size: 12px;
+                      color: var(--text-light);
+                      margin-top: 16px;
+                      text-align: center;
+                    "
+                  >
+                    <i
+                      >Price calculated using your ML models hosted on Render</i
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="screen-nav">
+              <button class="nav-btn" onclick="navigateToScreen(1)">
+                ← Back to Dashboard
+              </button>
+              <button
+                class="nav-btn"
+                onclick="navigateToScreen(3)"
+                id="nextBtn"
+                style="display: none"
+              >
+                View Confirmation →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SCREEN 3: Confirmation -->
+        <div class="screen" id="screen3" style="display: none">
+          <div class="screen-header">
+            <div class="screen-title">
+              <div class="screen-number">3</div>
+              <span>✅ Price Approved</span>
+            </div>
+            <div style="font-size: 14px; color: var(--text-light)">
+              Quote: QT-2024-087 • Time: Today 10:42 AM
+            </div>
+          </div>
+          <div class="screen-content">
+            <div class="success-card">
+              <div class="success-icon">✅</div>
+              <div class="success-message">Price Successfully Approved!</div>
+              <p style="color: var(--text-light); margin-bottom: 30px">
+                The AI-recommended price has been saved to the quote and is
+                ready for the next steps.
+              </p>
+
+              <div class="summary-box">
+                <div class="summary-row">
+                  <span>Customer</span>
+                  <span><strong>ACME Corporation</strong></span>
+                </div>
+                <div class="summary-row">
+                  <span>Quote ID</span>
+                  <span><strong>QT-2024-087</strong></span>
+                </div>
+                <div class="summary-row">
+                  <span>Product</span>
+                  <span>Enterprise Cloud Package</span>
+                </div>
+                <div class="summary-row">
+                  <span>Final Approved Price</span>
+                  <span
+                    style="
+                      font-size: 20px;
+                      color: var(--powerapps-blue);
+                      font-weight: 700;
+                    "
+                    >$3,142.50</span
+                  >
+                </div>
+                <div class="summary-row">
+                  <span>Approved By</span>
+                  <span>Sales Team Member</span>
+                </div>
+                <div class="summary-row">
+                  <span>Timestamp</span>
+                  <span>Today, 10:42 AM</span>
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 12px; justify-content: center">
+                <button class="action-btn btn-secondary">📧 Email Quote</button>
+                <button class="action-btn btn-secondary">
+                  📋 Generate Contract
+                </button>
+                <button
+                  class="action-btn btn-primary"
+                  onclick="navigateToScreen(1)"
+                >
+                  🏠 Back to Dashboard
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          text-align: center;
+          margin-top: 30px;
+          padding: 20px;
+          background: var(--panel-bg);
+          border-radius: var(--radius);
+          font-size: 14px;
+          color: var(--text-light);
+        "
+      >
+        <strong>Power Apps Implementation Notes:</strong> This HTML mockup shows
+        the exact layout. In Power Apps, you'll build each "Screen" as a
+        separate canvas with similar controls.
+      </div>
+    </div>
+
+    <script>
+      // Navigation between screens
+      let currentScreen = 1;
+
+      function navigateToScreen(screenNumber) {
+        // Hide all screens
+        document.querySelectorAll(".screen").forEach((screen) => {
+          screen.style.display = "none";
+        });
+
+        // Show selected screen
+        document.getElementById(`screen${screenNumber}`).style.display =
+          "block";
+        currentScreen = screenNumber;
+
+        // Update URL for demo purposes
+        window.location.hash = `screen${screenNumber}`;
+      }
+
+      // Simulate AI calculation
+      function calculatePrice() {
+        const button = document.querySelector(".ai-button");
+        const originalText = button.innerHTML;
+
+        // Show loading state
+        button.innerHTML = "🔄 Calling AI Model (Button->HTTP flow)...";
+        button.disabled = true;
+
+        // Simulate API delay (like your Render API call)
+        setTimeout(() => {
+          // Show results
+          document.getElementById("resultsSection").style.display = "block";
+          document.getElementById("nextBtn").style.display = "flex";
+
+          // Reset button
+          button.innerHTML = "✅ PRICE CALCULATED - Run Again?";
+          button.disabled = false;
+
+          // Scroll to results
+          document
+            .getElementById("resultsSection")
+            .scrollIntoView({ behavior: "smooth" });
+
+          // After 2 seconds, reset button text
+          setTimeout(() => {
+            button.innerHTML = originalText;
+          }, 2000);
+        }, 1500); // Simulate 1.5 second API call
+      }
+
+      // Initialize - show screen 1
+      navigateToScreen(1);
+
+      // Handle browser back/forward
+      window.addEventListener("hashchange", function () {
+        const hash = window.location.hash;
+        if (hash === "#screen2") navigateToScreen(2);
+        else if (hash === "#screen3") navigateToScreen(3);
+        else navigateToScreen(1);
+      });
+    </script>
+  </body>
+</html>
